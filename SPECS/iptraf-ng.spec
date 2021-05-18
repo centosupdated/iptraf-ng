@@ -1,19 +1,17 @@
 Summary:        A console-based network monitoring utility
 Name:           iptraf-ng
-Version:        1.1.4
-Release:        18%{?dist}
+Version:        1.2.1
+Release:        2%{?dist}
 Source0:        https://github.com/iptraf-ng/iptraf-ng/archive/v%{version}.tar.gz
 Source1:        %{name}-logrotate.conf
 Source2:        %{name}-tmpfiles.conf
 URL:            https://github.com/iptraf-ng/iptraf-ng/
 License:        GPLv2+
 Group:          Applications/System
+BuildRequires:  gcc
 BuildRequires:  ncurses-devel
 Obsoletes:      iptraf < 3.1
 Provides:       iptraf = 3.1
-Patch01:        0001-BUGFIX-fix-Floating-point-exception-in-tcplog_flowra.patch
-Patch02:        0002-Makefile-add-Werror-format-security.patch
-Patch03:        0003-fix-segfault-in-adding-interface.patch
 
 %description
 IPTraf-ng is a console-based network monitoring utility.  IPTraf gathers
@@ -35,9 +33,6 @@ on a wide variety of supported network cards.
 
 %prep
 %setup -q
-%patch01 -p1
-%patch02 -p1
-%patch03 -p1
 
 %build
 make %{?_smp_mflags} V=1 \
@@ -67,12 +62,10 @@ rm -rf %{buildroot}
 
 %files
 %defattr(-,root,root,-)
-%doc CHANGES FAQ LICENSE README* RELEASE-NOTES
+%doc CHANGES FAQ LICENSE README*
 %doc Documentation
 %{_sbindir}/iptraf-ng
-%{_sbindir}/rvnamed-ng
 %{_mandir}/man8/iptraf-ng.8*
-%{_mandir}/man8/rvnamed-ng.8*
 %{_localstatedir}/log/iptraf-ng
 %{_localstatedir}/lib/iptraf-ng
 %config(noreplace) %{_sysconfdir}/logrotate.d/iptraf-ng
@@ -80,6 +73,16 @@ rm -rf %{buildroot}
 %{_prefix}/lib/tmpfiles.d/%{name}.conf
 
 %changelog
+* Thu Jan 28 2021 Andrea Claudi <aclaudi@redhat.com>
+- Make sure logrotate use iptraf-ng directory.
+
+* Wed Dec 09 2020 Andrea Claudi <aclaudi@redhat.com>
+- New version 1.2.1 (Andrea Claudi) [1906097]
+
+* Thu Apr 11 2019 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.4-19
+- add tests/tests.yml
+  Resolves: rhbz#1682317
+
 * Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.1.4-18
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
